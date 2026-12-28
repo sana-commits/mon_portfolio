@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyser - Gsouma Sana</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="index.html">← Retour au portfolio</a>
+    <div><a href="assets/files/rapport.pdf" download>Télécharger le rapport</a> <button id="theme-btn" aria-label="Changer de thème">🌓</button></div>
+  </header>
+  <main>
+    <section>
+      <img class="banner" src="https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1200&q=80" alt="Analyser">
+      <h1>SAÉ Préparation et synthèse d’un tableau de données</h1>
+      <p>Reporting décisionnel sur les Grandes Surfaces Spécialisées</p>
+      <p>SAE réalisée en binôme, BUT SD 1ère année, IUT d'Avignon</p>
+      <p class="tags"><span>RStudio</span><span>SQL / PostgreSQL</span><span>LibreOffice Calc</span></p>
+    </section>
+    <section id="but">
+      <h2>But du projet</h2>
+      <p>Dans le cadre d'une SAE, on nous a confié des données réelles issues d'une enquête de consommation menée par la CCI Auvergne-Rhône-Alpes auprès de 1 214 ménages ardéchois. L'objectif était de produire un reporting décisionnel pour comprendre comment les Grandes Surfaces Spécialisées (GSS) performaient selon leur type, leur département et leur taille — et d'en tirer des recommandations concrètes.</p>
+    </section>
+    <section id="travail">
+      <h2>Ce qu'on a fait et appris</h2>
+      <p>On a commencé par se connecter à une base de données relationnelle depuis RStudio. Au début, ce n'était pas évident, mais ça m'a permis de comprendre concrètement comment une base est structurée (tables, variables, relations). J'ai appris à naviguer dans une base de données et à identifier les informations utiles.</p>
+      <p>Ensuite, on a écrit des requêtes SQL pour extraire uniquement les données qui nous intéressaient. On a utilisé des jointures entre plusieurs tables, ce qui m'a vraiment aidée à comprendre la logique derrière les bases relationnelles. C'est là que j'ai développé de la rigueur, parce qu'une petite erreur dans une requête peut tout fausser.</p>
+      <p>Une fois les données récupérées, on les a exportées en CSV pour les travailler sur Calc. On a fait tout un travail de nettoyage : repérer les valeurs manquantes, vérifier la cohérence, structurer les données.</p>
+    </section>
+    <section id="resultats">
+      <h2>Résultats obtenus</h2>
+      <p>On a observé que les grandes surfaces non alimentaires sont beaucoup plus nombreuses et génèrent donc un apport total plus élevé. Mais à l'inverse, les surfaces alimentaires, même si elles sont peu nombreuses, sont plus rentables en moyenne.</p>
+      <p>Au niveau des départements, certains comme l'Ardèche se démarquent par un volume important d'activité, alors que d'autres comme les Hautes-Alpes ou la Nièvre sont plus performants en moyenne malgré un nombre réduit de magasins.</p>
+    </section>
+    <section id="acquis">
+      <h2>Compétences acquises</h2>
+      <ul>
+        <li>Collecter et extraire des données depuis une base relationnelle</li>
+        <li>Écrire des requêtes SQL (jointures, filtres)</li>
+        <li>Nettoyer et structurer des données</li>
+        <li>Vérifier la qualité et la cohérence des données</li>
+        <li>Construire des outils d'analyse (TCD, graphiques)</li>
+        <li>Interpréter des résultats de manière critique</li>
+        <li>Travailler en équipe et s'organiser sur un projet</li>
+      </ul>
+      <a class="btn" href="index.html#contact">Me contacter</a>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Gsouma Sana. <a href="https://www.linkedin.com/in/gsouma-sana-60a068394/" target="_blank">LinkedIn</a> <a href="mailto:sanagsouma05@gmail.com">Email</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
