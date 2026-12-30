@@ -110,31 +110,31 @@ window.addEventListener("scroll", function () {
   barre.style.width = (window.scrollY / total) * 100 + "%";
 });
 
-// ===== 8. Graphique des compétences =====
-// Niveaux d'exemple : mets tes vrais niveaux
-let competences = [
-  { nom: "RStudio", niveau: 70 },
-  { nom: "SQL", niveau: 65 },
-  { nom: "Python", niveau: 50 },
-  { nom: "HTML / CSS", niveau: 60 },
-  { nom: "JavaScript", niveau: 40 }
-];
+// ===== 8. Barres des compétences =====
+let niveaux = {
+  "SQL (PL/pgSQL)": 90,
+  "Python": 60,
+  "Développement web": 70,
+  "Mathématiques et statistiques": 40,
+  "R et SAS": 40,
+  "Visualisation et BI": 40,
+  "Git et Docker": 40
+};
 
-let section = document.querySelector("#competences");
-if (section) {
-  competences.forEach(function (c) {
-    let titre = document.createElement("p");
-    titre.textContent = c.nom + " : " + c.niveau + " %";
+document.querySelectorAll("#competences h4").forEach(function (titre) {
+  let niveau = niveaux[titre.textContent];
+  if (niveau) {
+    titre.style.cssText = "display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;";
+
+    let fond = document.createElement("div");
+    fond.style.cssText = "flex:1; min-width:100px; height:10px; background:lightgray; border-radius:5px;";
+    fond.title = niveau + " %";
 
     let trait = document.createElement("div");
-    trait.style.cssText = "height:14px; width:0; background:var(--accent); border-radius:7px; transition:width 1.5s;";
-    section.append(titre, trait);
+    trait.style.cssText = "height:10px; background:var(--accent); border-radius:5px;";
+    trait.style.width = niveau + "%";
 
-    // La barre grandit quand elle arrive à l'écran
-    new IntersectionObserver(function (entrees) {
-      if (entrees[0].isIntersecting) {
-        trait.style.width = c.niveau + "%";
-      }
-    }).observe(titre);
-  });
-}
+    fond.append(trait);
+    titre.append(fond);
+  }
+});
