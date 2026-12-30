@@ -91,7 +91,7 @@ if (contact) {
   contact.append(copier);
 
   copier.addEventListener("click", function () {
-    navigator.clipboard.writeText("sanagsouma05@gmail.com").then(function () {
+    navigator.clipboard.writeText("gsoumasana05@gmail.com").then(function () {
       copier.textContent = "Copié !";
       setTimeout(function () {
         copier.textContent = "Copier mon email";
