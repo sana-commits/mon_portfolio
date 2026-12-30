@@ -138,3 +138,52 @@ document.querySelectorAll("#competences h4").forEach(function (titre) {
     titre.append(fond);
   }
 });
+
+// ===== Recherche de compétences =====
+let zone = document.querySelector("#competences");
+if (zone) {
+  let champ = document.createElement("input");
+  champ.placeholder = "Rechercher une compétence...";
+  champ.style.cssText = "padding:0.5rem; width:100%; max-width:300px;";
+  zone.querySelector("h2").after(champ);
+
+  champ.addEventListener("keyup", function () {
+    let texte = champ.value.toLowerCase();
+    zone.querySelectorAll("h4").forEach(function (titre) {
+      let affichage = "none";
+      if (titre.textContent.toLowerCase().includes(texte)) {
+        affichage = "";
+      }
+      titre.style.display = affichage;
+      if (affichage === "" && titre.querySelector("div")) {
+        titre.style.display = "flex";
+      }
+      titre.nextElementSibling.style.display = affichage;
+    });
+  });
+}
+
+// ===== Lire la suite =====
+let paragraphes = document.querySelectorAll("#biographie p");
+if (paragraphes.length > 2) {
+  let ouvert = false;
+  let suite = document.createElement("button");
+  suite.className = "btn";
+  suite.style.color = "white";
+
+  function afficherBio() {
+    paragraphes.forEach(function (p, i) {
+      let cache = i >= 2 && !ouvert;
+      p.style.display = cache ? "none" : "";
+    });
+    suite.textContent = ouvert ? "Réduire" : "Lire la suite";
+  }
+
+  suite.addEventListener("click", function () {
+    ouvert = !ouvert;
+    afficherBio();
+  });
+
+  document.querySelector("#biographie").append(suite);
+  afficherBio();
+}
